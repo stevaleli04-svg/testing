@@ -1,42 +1,775 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffd1e8"><title>Stella's Pink Desktop ✦</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd1e8">
+<title>Stella's Pink Desktop ✦</title>
 <style>
-:root{--pink:#ffd1e8;--bubble:#ff77bc;--hot:#ff1493;--ink:#111;--shadow:4px 5px 0 #111}*{box-sizing:border-box}body{margin:0;background:radial-gradient(#fff8 1.5px,transparent 1.5px),linear-gradient(135deg,#ffd1e8,#ff9ecf 55%,#f8afd6);background-size:18px 18px,100% 100%;font:13px Tahoma,Verdana,sans-serif;color:var(--ink);overflow:hidden}button,a{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}.desktop{height:100dvh;min-height:600px;position:relative;overflow:hidden;padding:18px 16px 54px}.wallpaper-label{position:absolute;right:18px;top:14px;font-size:11px;font-weight:bold;background:#fff9;padding:7px 10px;border:1px solid;box-shadow:2px 2px #111;z-index:1}.desktop-icons{position:absolute;left:15px;top:18px;display:grid;grid-template-columns:repeat(2,76px);gap:10px 8px;z-index:3}.shortcut{width:74px;min-height:70px;text-align:center;padding:5px 2px;background:transparent;border:0;text-shadow:1px 1px white;font-size:10px}.shortcut-emoji{display:grid;place-items:center;margin:auto auto 4px;width:40px;height:38px;border:2px solid white;border-radius:11px;background:linear-gradient(145deg,#fff,#ffb5dc,#ff69b4);box-shadow:2px 3px #111;font-size:22px}.window{position:absolute;width:min(430px,calc(100vw - 24px));background:var(--pink);border:2px solid #111;box-shadow:var(--shadow);z-index:4;display:flex;flex-direction:column;max-height:calc(100% - 76px);min-height:130px}.window.hidden{display:none}.window.maximized{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 65px)!important;max-height:none}.titlebar{height:30px;background:linear-gradient(90deg,#ff1493,#ff77bc);color:white;font-weight:bold;display:flex;align-items:center;padding:3px 6px 3px 9px;justify-content:space-between;cursor:move;touch-action:none;border-bottom:2px solid #111;flex:none}.titlebar-title{font-size:12px;text-shadow:1px 1px #a00050}.win-controls{display:flex;gap:4px}.win-controls button{width:21px;height:20px;border:1px solid #111;background:#ffe8f5;font-weight:bold;line-height:14px;padding:0}.winbody{padding:10px;overflow:auto;flex:1}.win-footer{border-top:1px solid #111;padding:4px 7px;font-size:10px;background:#ffe8f5}.toolkit-window{top:22px;left:190px;width:min(470px,calc(100vw - 24px))}.profile-window{top:100px;left:45%;width:min(360px,calc(100vw - 24px))}.stats-window{top:35px;left:62%;width:min(390px,calc(100vw - 24px))}.obs-window{top:330px;left:36%;width:min(405px,calc(100vw - 24px))}.paint-window{top:180px;left:23%;width:min(460px,calc(100vw - 24px))}.projects-window{top:370px;left:8%;width:min(350px,calc(100vw - 24px))}.contact-window{top:140px;left:38%;width:min(350px,calc(100vw - 24px))}.window h2{font:18px Georgia,serif;margin:2px 0 9px}.window h3{margin:8px 0 4px;font-size:13px}.pink-frame{border:3px ridge var(--bubble);border-radius:13px;background:linear-gradient(135deg,#fff,var(--pink));padding:10px}.toolkit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tool-card{min-width:0;background:#fff9;border:1px solid #111;padding:7px 4px;text-align:center;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}.tool-card:hover{background:#fff;transform:translateY(-2px);box-shadow:2px 2px var(--hot)}.tool-logo{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;box-shadow:2px 2px #111;overflow:hidden;flex:none;font-weight:bold;font-family:Arial,sans-serif;font-size:16px}.tool-logo svg{width:100%;height:100%;display:block}.tool-card b{font-size:10px;line-height:1.15;max-width:100%;word-break:break-word}.section-note{font-size:10px;margin:7px 0;color:#5a3150}.status-line{display:inline-flex;align-items:center;gap:6px;background:#111;color:#b9ff9d;padding:4px 7px;font:11px monospace}.blink{width:8px;height:8px;background:#8eff6a;border-radius:50%;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.15}}.profile-layout{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}.mini-tv{height:80px;border:5px ridge var(--bubble);border-radius:16px;background:radial-gradient(circle,#fff 8%,#ffc9e6 30%,#8fe0ff 31%,#ff9bce 36%);display:grid;place-items:center;font-size:32px}.badge-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.badge{background:white;border:1px solid #111;border-radius:12px;padding:3px 7px;font-size:10px}.greek{line-height:1.5;font-size:12px}.stat-block{border-bottom:1px dotted var(--bubble);padding-bottom:8px;margin-bottom:8px}.tabs{display:flex;gap:5px;margin-bottom:8px}.tab{background:#ffe9f5;border:1px solid #111;padding:5px 8px;font-size:10px;font-weight:bold}.tab.active{background:var(--hot);color:white}.media-list{display:grid;gap:6px}.media-item{display:flex;justify-content:space-between;align-items:center;background:#fff9;border:1px solid #111;padding:6px 8px;font-size:11px}.media-item a{font-weight:bold}.recommend{margin-top:8px;background:var(--hot);color:white;border:2px outset #ffb6d9;padding:7px 10px;font-size:11px;font-weight:bold}.rec-result{font-size:11px;margin-top:6px;min-height:15px}.player{border:2px inset var(--bubble);background:#fff7;padding:9px}.spotify-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:8px}.paint-menu{display:flex;gap:6px;margin-bottom:7px}.paint-area{width:100%;height:190px;background:white;border:2px inset #aaa;display:block;touch-action:none;cursor:crosshair}.paint-tools{display:flex;align-items:center;gap:7px;padding-top:7px;flex-wrap:wrap;font-size:10px}.swatch{width:20px;height:20px;border:2px solid white;outline:1px solid #111;padding:0}.project-empty{height:105px;border:2px dashed var(--bubble);background:#fff7;display:grid;place-items:center;text-align:center;color:#8a4269;font-size:11px;padding:10px}.taskbar{position:absolute;bottom:0;left:0;right:0;height:43px;background:linear-gradient(#ffeafa,#ffacd4);border-top:2px solid white;box-shadow:0 -1px #111;display:flex;align-items:center;padding:4px;gap:5px;z-index:20}.start-button,.tidy-button{height:31px;border:2px outset white;background:#ffd1e8;font-size:12px;font-weight:bold;padding:3px 10px}.start-button{background:#ff77bc}.start-button.active{border-style:inset;background:#ff5cad;color:white}.start-menu{position:absolute;bottom:43px;left:4px;width:255px;background:#ffe5f2;border:2px solid #111;box-shadow:4px 4px #111;display:none;overflow:hidden}.start-menu.open{display:flex}.start-sidebar{width:28px;background:linear-gradient(#ff1493,#ff77bc);color:white;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;font-weight:bold;font-size:11px;padding:8px 0}.start-items{flex:1;padding:5px;display:flex;flex-direction:column;gap:2px}.start-section-label{font-size:9px;font-weight:bold;text-transform:uppercase;color:#8a2a5b;padding:4px 7px 2px}.start-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;padding:6px 8px;font-size:11px;text-decoration:none}.start-item:hover{background:var(--hot);color:white}.start-item small{margin-left:auto}.start-divider{border:0;border-top:1px solid #e69ec4;margin:4px 0}.contact-card{background:white;border:1px solid #111;padding:10px;margin-top:8px}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff3fa;border:1px dashed var(--bubble);padding:6px 8px;font-size:11px;margin:6px 0}.action-btn{background:var(--hot);color:white;border:1px solid #111;padding:5px 9px;font-size:11px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:4px}.action-btn.secondary{background:#ffe8f5;color:#111}.task-separator{height:27px;border-left:1px solid #a34a78;margin:0 3px}.task-clock{margin-left:auto;background:#fff9;border:1px inset #aaa;padding:6px 8px;font-size:11px}.toast{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);z-index:30;background:#111;color:white;padding:7px 12px;font-size:11px;display:none}.toast.show{display:block}.window:focus-within{z-index:10}
-@media(max-width:700px){body{overflow:auto}.desktop{height:100dvh;min-height:680px;overflow:auto}.desktop-icons{position:relative;left:0;top:0;grid-template-columns:repeat(3,minmax(60px,1fr));gap:4px;width:100%}.shortcut{width:auto;min-height:58px;font-size:9px}.shortcut-emoji{width:34px;height:31px;font-size:19px}.window{max-height:calc(100dvh - 125px);max-width:calc(100vw - 16px)}.toolkit-window{top:160px;left:8px}.profile-window{top:185px;left:12px}.stats-window{top:210px;left:20px}.obs-window{top:230px;left:8px}.paint-window{top:250px;left:8px}.projects-window{top:290px;left:8px}.contact-window{top:170px;left:8px}.toolkit-grid{grid-template-columns:repeat(3,1fr)}}
+:root{
+  --pink:#ffd1e8;
+  --pink-light:#fff0f8;
+  --bubble:#ff77bc;
+  --hot:#ff1493;
+  --ink:#111;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font:13px Tahoma,Verdana,sans-serif;color:var(--ink)}
+body{
+  background-color:#ffb6db;
+  background-image:
+    radial-gradient(rgba(255,255,255,.65) 1.5px,transparent 1.5px),
+    linear-gradient(135deg,#ffd1e8 0%,#ff9ecf 55%,#f8afd6 100%);
+  background-size:18px 18px,100% 100%;
+  overflow:hidden;
+  user-select:none;
+}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
+
+.desktop{position:relative;width:100%;height:100dvh;overflow:hidden}
+.wallpaper-label{
+  position:absolute;right:16px;top:14px;font-size:11px;font-weight:bold;
+  background:rgba(255,255,255,.9);padding:6px 10px;border:1px solid #111;
+  box-shadow:2px 2px 0 #111;z-index:1;pointer-events:none;
+}
+
+/* Desktop Icons */
+.desktop-icons{
+  position:absolute;left:14px;top:16px;
+  display:grid;grid-template-columns:repeat(2,78px);gap:10px 6px;z-index:2;
+}
+.shortcut{
+  width:76px;min-height:68px;text-align:center;padding:4px 2px;
+  background:transparent;border:1px solid transparent;border-radius:6px;
+  text-shadow:1px 1px 0 #fff;font-size:10px;font-weight:bold;
+}
+.shortcut:hover{background:rgba(255,255,255,.45);border-color:#fff}
+.shortcut-emoji{
+  display:grid;place-items:center;margin:0 auto 4px;width:38px;height:36px;
+  border:2px solid #fff;border-radius:10px;
+  background:linear-gradient(145deg,#fff,#ffb5dc,#ff69b4);
+  box-shadow:2px 2px 0 #111;font-size:20px;
+}
+
+/* Windows - GPU Accelerated */
+.window{
+  position:absolute;top:0;left:0;
+  width:min(430px,calc(100vw - 24px));
+  background:var(--pink);border:2px solid #111;
+  box-shadow:3px 4px 0 #111;
+  z-index:4;display:flex;flex-direction:column;
+  max-height:calc(100dvh - 64px);
+  will-change:transform;
+}
+.window.hidden{display:none!important}
+.window.maximized{
+  transform:translate3d(8px,8px,0)!important;
+  width:calc(100vw - 16px)!important;
+  height:calc(100dvh - 58px)!important;
+  max-height:none!important;
+}
+.titlebar{
+  height:28px;background:linear-gradient(90deg,#ff1493,#ff77bc);
+  color:#fff;font-weight:bold;display:flex;align-items:center;
+  padding:2px 6px 2px 9px;justify-content:space-between;
+  cursor:grab;touch-action:none;border-bottom:2px solid #111;flex:none;
+}
+.titlebar:active{cursor:grabbing}
+.titlebar-title{font-size:12px;text-shadow:1px 1px 0 #a00050;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-controls{display:flex;gap:4px;flex:none}
+.win-controls button{
+  width:20px;height:19px;border:1px solid #111;background:#ffe8f5;
+  font-weight:bold;line-height:14px;padding:0;
+}
+.win-controls button:hover{background:#fff}
+.winbody{padding:10px;overflow-y:auto;flex:1;user-select:text}
+.win-footer{border-top:1px solid #111;padding:4px 8px;font-size:10px;background:#ffe8f5;flex:none}
+
+.window h2{font:17px Georgia,serif;margin:0 0 6px}
+.window h3{margin:6px 0 4px;font-size:12px}
+.section-note{font-size:10px;margin:4px 0 8px;color:#5a3150}
+
+/* Toolkit Grid */
+.toolkit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tool-card{
+  min-width:0;background:#fff;border:1px solid #111;padding:6px 4px;
+  text-align:center;min-height:70px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  transition:transform .12s ease;
+}
+.tool-card:hover{transform:translateY(-2px);border-color:var(--hot)}
+.tool-logo{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:8px;
+  border:1px solid #111;overflow:hidden;flex:none;font-weight:bold;
+  font-family:Arial,sans-serif;font-size:14px;color:#fff;
+}
+.tool-logo svg{width:100%;height:100%;display:block}
+.tool-card b{font-size:10px;line-height:1.15;max-width:100%;word-break:break-word}
+
+/* Profile */
+.status-line{display:inline-flex;align-items:center;gap:6px;background:#111;color:#b9ff9d;padding:3px 7px;font:11px monospace}
+.blink{width:7px;height:7px;background:#8eff6a;border-radius:50%;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.pink-frame{border:2px solid var(--bubble);border-radius:10px;background:#fff8fc;padding:9px;margin-top:8px}
+.profile-layout{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center}
+.mini-tv{
+  height:68px;border:3px solid var(--bubble);border-radius:14px;
+  background:radial-gradient(circle,#fff 10%,#ffc9e6 40%,#ff9bce 100%);
+  display:grid;place-items:center;font-size:28px;
+}
+.badge-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.badge{background:#fff;border:1px solid #111;border-radius:10px;padding:2px 7px;font-size:10px}
+
+/* Stats */
+.greek{line-height:1.45;font-size:12px}
+.stat-block{border-bottom:1px dotted var(--bubble);padding-bottom:7px;margin-bottom:7px}
+.stat-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+
+/* Obsessions: Letterboxd & Spotify */
+.tabs{display:flex;gap:5px;margin-bottom:8px}
+.tab{background:#ffe9f5;border:1px solid #111;padding:4px 8px;font-size:10px;font-weight:bold}
+.tab.active{background:var(--hot);color:#fff}
+.media-list{display:grid;gap:5px;max-height:165px;overflow-y:auto}
+.media-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:#fff;border:1px solid #111;padding:5px 8px;font-size:11px;
+}
+.media-item a{font-weight:bold;text-decoration:none}
+.media-item a:hover{text-decoration:underline;color:var(--hot)}
+.media-rating{color:var(--hot);font-weight:bold;white-space:nowrap;font-size:11px}
+.recommend{
+  margin-top:8px;background:var(--hot);color:#fff;border:1px solid #111;
+  padding:6px 10px;font-size:11px;font-weight:bold;width:100%;
+}
+.recommend:hover{background:#e01182}
+.rec-result{
+  font-size:11px;margin-top:6px;background:#fff;
+  border:1px dashed var(--hot);padding:6px 8px;
+}
+.rec-result:empty{display:none}
+.player{border:1px solid var(--bubble);background:#fff8fc;padding:8px}
+.spotify-frame{display:block;width:100%;height:352px;border:0;border-radius:10px;margin:6px 0;background:#121212}
+
+/* Paint */
+.paint-area{width:100%;height:175px;background:#fff;border:2px inset #aaa;display:block;touch-action:none;cursor:crosshair}
+.paint-tools{display:flex;align-items:center;gap:6px;padding-top:7px;flex-wrap:wrap;font-size:10px}
+.swatch{width:19px;height:19px;border:2px solid #fff;outline:1px solid #111;padding:0}
+
+/* Projects & Contact */
+.project-empty{
+  height:95px;border:2px dashed var(--bubble);background:#fff8fc;
+  display:grid;place-items:center;text-align:center;color:#8a4269;font-size:11px;padding:10px;
+}
+.contact-card{background:#fff;border:1px solid #111;padding:9px;margin-top:8px}
+.contact-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:#fff3fa;border:1px dashed var(--bubble);padding:5px 8px;font-size:11px;margin:6px 0;
+}
+.action-btn{
+  background:var(--hot);color:#fff;border:1px solid #111;padding:5px 9px;
+  font-size:11px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+}
+.action-btn.secondary{background:#ffe8f5;color:#111}
+
+/* Taskbar & Start Menu */
+.taskbar{
+  position:absolute;bottom:0;left:0;right:0;height:40px;
+  background:linear-gradient(#ffeafa,#ffacd4);border-top:2px solid #fff;
+  box-shadow:0 -1px 0 #111;display:flex;align-items:center;padding:4px;gap:5px;z-index:20;
+}
+.start-button,.tidy-button{
+  height:29px;border:2px outset #fff;background:#ffd1e8;font-size:11px;font-weight:bold;padding:2px 9px;
+}
+.start-button{background:#ff77bc}
+.start-button.active{border-style:inset;background:#ff5cad;color:#fff}
+.start-menu{
+  position:absolute;bottom:40px;left:4px;width:245px;background:#ffe5f2;
+  border:2px solid #111;box-shadow:3px 3px 0 #111;display:none;overflow:hidden;
+}
+.start-menu.open{display:flex}
+.start-sidebar{
+  width:26px;background:linear-gradient(#ff1493,#ff77bc);color:#fff;
+  writing-mode:vertical-rl;transform:rotate(180deg);display:grid;
+  place-items:center;font-weight:bold;font-size:10px;padding:8px 0;
+}
+.start-items{flex:1;padding:4px;display:flex;flex-direction:column;gap:2px}
+.start-section-label{font-size:9px;font-weight:bold;text-transform:uppercase;color:#8a2a5b;padding:4px 7px 2px}
+.start-item{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  background:transparent;border:0;padding:5px 8px;font-size:11px;text-decoration:none;
+}
+.start-item:hover{background:var(--hot);color:#fff}
+.start-item small{margin-left:auto}
+.start-divider{border:0;border-top:1px solid #e69ec4;margin:3px 0}
+.task-separator{height:24px;border-left:1px solid #a34a78;margin:0 2px}
+.task-clock{margin-left:auto;background:#fff;border:1px inset #aaa;padding:4px 8px;font-size:11px;font-weight:bold}
+
+.toast{
+  position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:30;
+  background:#111;color:#fff;padding:6px 12px;font-size:11px;border:1px solid var(--bubble);
+  display:none;pointer-events:none;
+}
+.toast.show{display:block}
+
+@media(max-width:760px){
+  body{overflow:auto}
+  .desktop{height:auto;min-height:100dvh;padding:12px 10px 56px;overflow:visible}
+  .wallpaper-label{position:static;display:inline-block;margin-bottom:10px}
+  .desktop-icons{position:static;grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+  .shortcut{width:100%}
+  .window{
+    position:relative!important;transform:none!important;
+    width:100%!important;max-height:none;margin-bottom:12px;
+  }
+  .toolkit-grid{grid-template-columns:repeat(3,1fr)}
+  .taskbar{position:fixed}
+}
 </style>
 </head>
-<body><main class="desktop" id="desktop" aria-label="Stella's interactive pink desktop">
-<div class="wallpaper-label">✿ STELLA'S PINK DESKTOP • EST. 2004 ✿</div>
-<div class="desktop-icons" aria-label="Desktop shortcuts"><button class="shortcut" data-open="toolkit"><span class="shortcut-emoji">💿</span>MY_TOOLKIT.EXE</button><button class="shortcut" data-open="profile"><span class="shortcut-emoji">📺</span>stella_profile.exe</button><button class="shortcut" data-open="stats"><span class="shortcut-emoji">💖</span>character_stats.exe</button><button class="shortcut" data-open="obsessions"><span class="shortcut-emoji">📱</span>obsessions.exe</button><button class="shortcut" data-open="paint"><span class="shortcut-emoji">🎨</span>untitled - Paint</button><button class="shortcut" data-open="projects"><span class="shortcut-emoji">📁</span>My Projects</button></div>
-<section class="window toolkit-window" id="toolkit"><header class="titlebar"><span class="titlebar-title">💿 MY_TOOLKIT.EXE — Desktop Shortcuts</span><span class="win-controls"><button data-minimize aria-label="Minimize">_</button><button data-maximize aria-label="Maximize">□</button><button data-close aria-label="Close">×</button></span></header><div class="winbody"><h2>My creative software ✦</h2><p class="section-note">Click a shortcut to learn how I use it. ♡</p><div class="toolkit-grid" id="toolkitGrid"></div></div><footer class="win-footer">Software &amp; creative tools</footer></section>
-<section class="window profile-window" id="profile"><header class="titlebar"><span class="titlebar-title">📺 stella_profile.exe — All About Me</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><div class="status-line"><i class="blink"></i> ONLINE ✨</div><div class="pink-frame" style="margin-top:8px"><div class="profile-layout"><div class="mini-tv">🎀</div><div><b>21 y/o • Athens &amp; Lesvos • Cinephile &amp; 2D Animator</b><p style="font-size:11px">Welcome to my corner of the internet! I love stories, pixels, and making things move. ♡</p></div></div><div class="badge-row"><span class="badge">🎬 movie lover</span><span class="badge">🦋 2D animation</span><span class="badge">✦ Y2K forever</span></div></div></div><footer class="win-footer">♡ myscene energy since 2004 ♡</footer></section>
-<section class="window stats-window" id="stats"><header class="titlebar"><span class="titlebar-title">💖 character_stats.exe — Stats &amp; Skills</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><h2>Character stats ♡</h2><div class="stat-block"><h3>★ Education (Σπουδές)</h3><div class="greek">Οικονομικών Επιστημών (ΕΚΠΑ), Κατεύθυνση Ποσοτικές Μέθοδοι &amp; Πληροφορική</div><div class="section-note">QUANT METHODS · INFORMATICS · ECONOMICS</div></div><div class="stat-block"><h3>♥ Experience (Εμπειρία)</h3><div class="greek">Σχεδιασμός &amp; συντονισμός υλικού πανεπιστημιακής ημερίδας — δίγλωσσα προγράμματα GR/EN, φόρμες, Kahoot για φοιτητές Erasmus+</div><div class="section-note">DESIGN · COORDINATION · BILINGUAL MATERIALS</div></div></div><footer class="win-footer">★ level 21 — always learning ★</footer></section>
-<section class="window obs-window" id="obsessions"><header class="titlebar"><span class="titlebar-title">📱 obsessions.exe — Movies &amp; Music</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><div class="tabs"><button class="tab active" data-tab="movies">[ LETTERBOXD 🎬 ]</button><button class="tab" data-tab="music">[ SPOTIFY 🎧 ]</button></div><div id="moviesPanel"><p class="section-note">Recent diary entries from <a href="https://letterboxd.com/StellaV_/" target="_blank" rel="noopener noreferrer">StellaV_ on Letterboxd ↗</a></p><div class="media-list" id="mediaList" aria-live="polite"><div class="media-item">Loading public Letterboxd diary…</div></div><button class="recommend" id="recommend">✨ Recommend a film from my diary</button><div class="rec-result" id="recResult" aria-live="polite"></div></div><div id="musicPanel" hidden><div class="player"><b>♡ Stella's Spotify playlist ♡</b><p class="section-note">Use the Spotify player below to listen. Spotify may ask you to sign in.</p><iframe class="spotify-frame" title="Spotify playlist player" src="https://open.spotify.com/embed/playlist/3CJSMsGu43HOS05kSfSwG9?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="action-btn" href="https://open.spotify.com/playlist/3CJSMsGu43HOS05kSfSwG9?si=mfLh3GhmSVKnyiJvTASW5g" target="_blank" rel="noopener noreferrer">Open playlist in Spotify ↗</a></div></div></div><footer class="win-footer">Letterboxd diary + embedded Spotify playlist</footer></section>
-<section class="window paint-window" id="paint"><header class="titlebar"><span class="titlebar-title">🎨 untitled - Paint</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><canvas class="paint-area" id="paintCanvas" aria-label="Paint canvas"></canvas><div class="paint-tools"><b>✎ color:</b><button class="swatch" style="background:#ff1493" data-color="#ff1493" aria-label="Pink"></button><button class="swatch" style="background:#111" data-color="#111111" aria-label="Black"></button><button class="swatch" style="background:#00c7f7" data-color="#00c7f7" aria-label="Cyan"></button><label>Brush <input id="brushSize" type="range" min="2" max="22" value="5"></label><button id="clearPaint">Clear canvas</button></div></div><footer class="win-footer">Drag to draw</footer></section>
-<section class="window projects-window" id="projects"><header class="titlebar"><span class="titlebar-title">📁 My Projects</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><h2>My Projects</h2><div class="project-empty">♡ This folder is yours to fill!<br>A clean slate for your future work. ♡</div></div><footer class="win-footer">Ready for your ideas</footer></section>
-<section class="window contact-window hidden" id="contact"><header class="titlebar"><span class="titlebar-title">💌 contact_stella.exe — Say Hello!</span><span class="win-controls"><button data-minimize>_</button><button data-maximize>□</button><button data-close>×</button></span></header><div class="winbody"><h2>Let's collaborate ✦</h2><p style="font-size:11px">Open to HR, Project Management, Marketing, and Creative Production roles or projects.</p><div class="contact-card"><b style="font-size:10px;color:#8a2a5b">DIRECT EMAIL</b><div class="contact-row"><span id="emailAddress">stella.valeli@example.com</span><button class="action-btn secondary" id="copyEmail">📋 Copy</button></div><a class="action-btn" href="mailto:stella.valeli@example.com">✉️ Open Mail App</a></div></div><footer class="win-footer">♡ Say hello! ♡</footer></section>
-<div class="toast" id="toast" role="status"></div>
-<div class="taskbar"><button class="start-button" id="startButton" aria-expanded="false" aria-controls="startMenu">🪟 Start</button><div class="task-separator"></div><button class="tidy-button" id="tidy">✿ Tidy Desktop</button><div class="task-separator"></div><div class="start-menu" id="startMenu" role="menu"><div class="start-sidebar">STELLA OS</div><div class="start-items"><div class="start-section-label">Quick Links &amp; Hire Me</div><a class="start-item" href="cv.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">📄 CV / Resume <small>↗</small></a><a class="start-item" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" role="menuitem">💼 LinkedIn <small>↗</small></a><a class="start-item" href="https://github.com" target="_blank" rel="noopener noreferrer" role="menuitem">🐙 GitHub <small>↗</small></a><button class="start-item" data-open="contact" role="menuitem">💌 Contact / Email Me</button><hr class="start-divider"><div class="start-section-label">Programs</div><button class="start-item" data-open="profile">📺 About Stella</button><button class="start-item" data-open="toolkit">💿 My Toolkit</button><button class="start-item" data-open="stats">💖 Character Stats</button><button class="start-item" data-open="obsessions">📱 Movies &amp; Music</button><button class="start-item" data-open="paint">🎨 Paint</button><button class="start-item" data-open="projects">📁 My Projects</button></div></div><div class="task-clock" id="clock"></div></div>
+<body>
+<main class="desktop" id="desktop" aria-label="Stella's interactive pink desktop">
+  <div class="wallpaper-label">✿ STELLA'S PINK DESKTOP • EST. 2004 ✿</div>
+
+  <div class="desktop-icons" aria-label="Desktop shortcuts">
+    <button class="shortcut" data-open="toolkit"><span class="shortcut-emoji">💿</span>MY_TOOLKIT.EXE</button>
+    <button class="shortcut" data-open="profile"><span class="shortcut-emoji">📺</span>stella_profile.exe</button>
+    <button class="shortcut" data-open="stats"><span class="shortcut-emoji">💖</span>character_stats.exe</button>
+    <button class="shortcut" data-open="obsessions"><span class="shortcut-emoji">📱</span>obsessions.exe</button>
+    <button class="shortcut" data-open="paint"><span class="shortcut-emoji">🎨</span>untitled - Paint</button>
+    <button class="shortcut" data-open="projects"><span class="shortcut-emoji">📁</span>My Projects</button>
+  </div>
+
+  <!-- Toolkit Window -->
+  <section class="window" id="toolkit" data-x="182" data-y="18" style="width:min(460px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">💿 MY_TOOLKIT.EXE — Software &amp; Tools</span>
+      <span class="win-controls">
+        <button data-minimize aria-label="Minimize">_</button>
+        <button data-maximize aria-label="Maximize">□</button>
+        <button data-close aria-label="Close">×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <h2>My software &amp; creative stack ✦</h2>
+      <p class="section-note">Click any icon to see how I use it. ♡</p>
+      <div class="toolkit-grid" id="toolkitGrid"></div>
+    </div>
+    <footer class="win-footer">Adobe, Canva, Picsart, Microsoft Workspace &amp; Code</footer>
+  </section>
+
+  <!-- Profile Window -->
+  <section class="window" id="profile" data-x="656" data-y="48" style="width:min(365px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">📺 stella_profile.exe — All About Me</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <div class="status-line"><i class="blink"></i> ONLINE ✨</div>
+      <div class="pink-frame">
+        <div class="profile-layout">
+          <div class="mini-tv">🎀</div>
+          <div>
+            <b>21 y/o • Athens &amp; Lesvos • Cinephile &amp; 2D Animator</b>
+            <p style="font-size:11px;margin:5px 0 0">Welcome to my corner of the internet! I love stories, pixels, and making things move. ♡</p>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge">🎬 movie lover</span>
+          <span class="badge">🦋 2D animation</span>
+          <span class="badge">✦ Y2K forever</span>
+        </div>
+      </div>
+    </div>
+    <footer class="win-footer">♡ myscene energy since 2004 ♡</footer>
+  </section>
+
+  <!-- Stats Window -->
+  <section class="window" id="stats" data-x="656" data-y="272" style="width:min(365px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">💖 character_stats.exe — Stats &amp; Skills</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <h2>Character stats ♡</h2>
+      <div class="stat-block">
+        <h3>★ Education (Σπουδές)</h3>
+        <div class="greek">Οικονομικών Επιστημών (ΕΚΠΑ), Κατεύθυνση Ποσοτικές Μέθοδοι &amp; Πληροφορική</div>
+        <div class="section-note">QUANT METHODS · INFORMATICS · ECONOMICS</div>
+      </div>
+      <div class="stat-block">
+        <h3>♥ Experience (Εμπειρία)</h3>
+        <div class="greek">Σχεδιασμός &amp; συντονισμός υλικού πανεπιστημιακής ημερίδας — δίγλωσσα προγράμματα GR/EN, φόρμες, Kahoot για φοιτητές Erasmus+</div>
+        <div class="section-note">DESIGN · COORDINATION · BILINGUAL MATERIALS</div>
+      </div>
+    </div>
+    <footer class="win-footer">★ level 21 — always learning ★</footer>
+  </section>
+
+  <!-- Obsessions Window (Letterboxd + Spotify) -->
+  <section class="window" id="obsessions" data-x="182" data-y="368" style="width:min(450px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">📱 obsessions.exe — Movies &amp; Music</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <div class="tabs">
+        <button class="tab active" data-tab="movies">[ LETTERBOXD 🎬 ]</button>
+        <button class="tab" data-tab="music">[ SPOTIFY 🎧 ]</button>
+      </div>
+
+      <div id="moviesPanel">
+        <p class="section-note">Connected to <a href="https://letterboxd.com/StellaV_/" target="_blank" rel="noopener noreferrer"><b>@StellaV_ on Letterboxd ↗</b></a></p>
+        <div class="media-list" id="mediaList" aria-live="polite"></div>
+        <button class="recommend" id="recommend">✨ Recommend a film from @StellaV_'s Letterboxd</button>
+        <div class="rec-result" id="recResult" aria-live="polite"></div>
+      </div>
+
+      <div id="musicPanel" hidden>
+        <div class="player">
+          <b>♡ Stella's Spotify Playlist ♡</b>
+          <p class="section-note">Click Play on any track inside the player below:</p>
+          <div id="spotifyMount"></div>
+          <a class="action-btn" href="https://open.spotify.com/playlist/3CJSMsGu43HOS05kSfSwG9?si=mfLh3GhmSVKnyiJvTASW5g" target="_blank" rel="noopener noreferrer">Open in Spotify App ↗</a>
+        </div>
+      </div>
+    </div>
+    <footer class="win-footer">Letterboxd (@StellaV_) &amp; Spotify Playlist</footer>
+  </section>
+
+  <!-- Paint Window -->
+  <section class="window hidden" id="paint" data-x="260" data-y="140" style="width:min(420px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">🎨 untitled - Paint</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <canvas class="paint-area" id="paintCanvas" aria-label="Paint canvas"></canvas>
+      <div class="paint-tools">
+        <b>✎ color:</b>
+        <button class="swatch" style="background:#ff1493" data-color="#ff1493" aria-label="Pink"></button>
+        <button class="swatch" style="background:#111111" data-color="#111111" aria-label="Black"></button>
+        <button class="swatch" style="background:#00c7f7" data-color="#00c7f7" aria-label="Cyan"></button>
+        <label>Brush <input id="brushSize" type="range" min="2" max="20" value="5"></label>
+        <button id="clearPaint">Clear</button>
+      </div>
+    </div>
+    <footer class="win-footer">Drag to draw</footer>
+  </section>
+
+  <!-- Projects Window -->
+  <section class="window hidden" id="projects" data-x="310" data-y="190" style="width:min(350px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">📁 My Projects</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <h2>My Projects</h2>
+      <div class="project-empty">♡ This folder is yours to fill!<br>A clean slate for your future work. ♡</div>
+    </div>
+    <footer class="win-footer">Ready for your ideas</footer>
+  </section>
+
+  <!-- Contact Window -->
+  <section class="window hidden" id="contact" data-x="340" data-y="150" style="width:min(350px,calc(100vw - 24px))">
+    <header class="titlebar">
+      <span class="titlebar-title">💌 contact_stella.exe — Say Hello!</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <h2>Let's collaborate ✦</h2>
+      <p style="font-size:11px">Open to HR, Project Management, Marketing, and Creative Production roles or projects.</p>
+      <div class="contact-card">
+        <b style="font-size:10px;color:#8a2a5b">DIRECT EMAIL</b>
+        <div class="contact-row">
+          <span id="emailAddress">stella.valeli@example.com</span>
+          <button class="action-btn secondary" id="copyEmail">📋 Copy</button>
+        </div>
+        <a class="action-btn" href="mailto:stella.valeli@example.com">✉️ Open Mail App</a>
+      </div>
+    </div>
+    <footer class="win-footer">♡ Say hello! ♡</footer>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <button class="start-button" id="startButton" aria-expanded="false" aria-controls="startMenu">🪟 Start</button>
+    <div class="task-separator"></div>
+    <button class="tidy-button" id="tidy">✿ Tidy Desktop</button>
+    <div class="task-separator"></div>
+
+    <div class="start-menu" id="startMenu" role="menu">
+      <div class="start-sidebar">STELLA OS</div>
+      <div class="start-items">
+        <div class="start-section-label">Quick Links &amp; Hire Me</div>
+        <a class="start-item" href="cv.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">📄 CV / Resume <small>↗</small></a>
+        <a class="start-item" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" role="menuitem">💼 LinkedIn <small>↗</small></a>
+        <a class="start-item" href="https://github.com" target="_blank" rel="noopener noreferrer" role="menuitem">🐙 GitHub <small>↗</small></a>
+        <button class="start-item" data-open="contact" role="menuitem">💌 Contact / Email Me</button>
+        <hr class="start-divider">
+        <div class="start-section-label">Programs</div>
+        <button class="start-item" data-open="profile">📺 About Stella</button>
+        <button class="start-item" data-open="toolkit">💿 My Toolkit</button>
+        <button class="start-item" data-open="stats">💖 Character Stats</button>
+        <button class="start-item" data-open="obsessions">📱 Movies &amp; Music</button>
+        <button class="start-item" data-open="paint">🎨 Paint</button>
+        <button class="start-item" data-open="projects">📁 My Projects</button>
+      </div>
+    </div>
+
+    <div class="task-clock" id="clock"></div>
+  </div>
 </main>
+
 <script>
-(()=>{'use strict';
-const svg=(bg,mark,fg='#fff')=>`<svg viewBox="0 0 40 40" role="img"><rect width="40" height="40" rx="8" fill="${bg}"/><text x="20" y="26" text-anchor="middle" fill="${fg}" font-family="Arial,sans-serif" font-size="${mark.length>2?12:18}" font-weight="bold">${mark}</text></svg>`;
-const ms='<svg viewBox="0 0 40 40"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>';
-const tools=[
-['Adobe Photoshop','Photo editing, Y2K cutouts, and digital collages.',svg('#001e36','Ps','#31a8ff')],['Adobe After Effects','2D character rigging, motion graphics, and looping animations.',svg('#00005b','Ae','#9999ff')],['DaVinci Resolve','Video editing and node-based compositing with Fusion.',`<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#181c24"/><circle cx="20" cy="13" r="5.5" fill="#ff4b4b"/><circle cx="14" cy="24" r="5.5" fill="#38d96b"/><circle cx="26" cy="24" r="5.5" fill="#3b9eff"/><circle cx="20" cy="20" r="2" fill="#181c24"/></svg>`],['Adobe Lightroom','Color grading and aesthetic photo presets.',svg('#001e36','Lr','#31a8ff')],['Canva','Social media templates, web design, and visual layouts.',svg('linear-gradient(135deg,#00c4cc,#7d2ae8,#ff2e93)','C')],['Picsart','Digital stickers, creative edits, and social content.',svg('linear-gradient(135deg,#ff4b8b,#7c4dff)','P')],['CapCut','Short-form dynamic video edits and rhythmic cuts.',svg('#111','CC')],['Google AI Studio','Generative asset workflows and creative prototyping.',svg('#f8fafd','✦','#4285f4')],['Microsoft 365','Word, Excel, PowerPoint, and productivity workflows.',ms],['Microsoft Word','Document creation and editorial formatting.',svg('#185abd','W')],['Microsoft Excel','Spreadsheets, data organization, and analysis.',svg('#107c41','X')],['Microsoft PowerPoint','Presentations and visual storytelling.',svg('#d24726','P')],['HTML','Semantic, accessible web content.',svg('#e34f26','5')],['CSS','Responsive layouts and visual styling.',svg('#1572b6','3')],['JavaScript','Interactive front-end experiences.',svg('#f7df1e','JS','#111')],['LaTeX','Structured academic and editorial publishing.',svg('#47a141','TeX')],['Zotero','Reference management and research workflows.',svg('#cc2936','Z')],['RStudio','Quantitative analysis and statistical computing.',svg('#75aadb','R','#276dc3')],['SQL','Database queries and structured data.',svg('#00758f','SQL')],['Google Forms','Forms and interactive user flows.',svg('#7248b9','F')],['Kahoot!','Gamified quizzes and student engagement.',svg('#46178f','K!')]
-];
-const grid=document.getElementById('toolkitGrid');tools.forEach(([name,tip,logo])=>{const b=document.createElement('button');b.className='tool-card';b.type='button';b.innerHTML=`<span class="tool-logo" aria-hidden="true">${logo}</span><b>${name}</b>`;b.onclick=()=>notify(`${name}: ${tip}`);grid.append(b)});
-// Letterboxd publishes a public RSS feed. Direct browser requests may be blocked by CORS;
-// when that happens, the profile link remains available and the page explains why.
-const lbUser='StellaV_',lbFeed=`https://letterboxd.com/${lbUser}/rss/`,movies=[];
-async function loadLetterboxd(){const list=document.getElementById('mediaList');try{const response=await fetch(lbFeed,{headers:{Accept:'application/rss+xml, application/xml, text/xml'}});if(!response.ok)throw Error('Feed unavailable');const xml=new DOMParser().parseFromString(await response.text(),'text/xml');if(xml.querySelector('parsererror'))throw Error('Invalid feed');const items=[...xml.querySelectorAll('item')];if(!items.length)throw Error('No public diary entries');list.replaceChildren();items.slice(0,8).forEach(item=>{const title=item.querySelector('title')?.textContent?.trim();const link=item.querySelector('link')?.textContent?.trim();if(!title)return;movies.push({title,link});const row=document.createElement('div');row.className='media-item';const a=document.createElement('a');a.textContent=title;a.href=link||`https://letterboxd.com/${lbUser}/`;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row)})}catch(_){list.innerHTML='<div class="media-item">Browser access to the Letterboxd feed is blocked. Open the public diary to browse your films.</div>'}}
-loadLetterboxd();document.getElementById('recommend').onclick=()=>{const result=document.getElementById('recResult');if(!movies.length){result.innerHTML=`Open <a href="${lbFeed}" target="_blank" rel="noopener noreferrer">your Letterboxd diary feed ↗</a> to see recent entries; browser feed access may be restricted.`;return}const pick=movies[Math.floor(Math.random()*movies.length)];result.textContent=`From your diary: ${pick.title} ✨`};
-document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));const music=btn.dataset.tab==='music';document.getElementById('moviesPanel').hidden=music;document.getElementById('musicPanel').hidden=!music});
-let z=8;function openWindow(id){const w=document.getElementById(id);if(w){w.classList.remove('hidden');w.style.zIndex=++z}}function drag(el,handle){let s;handle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=el.getBoundingClientRect();s={x:e.clientX,y:e.clientY,l:r.left,t:r.top};handle.setPointerCapture(e.pointerId);el.style.zIndex=++z});handle.addEventListener('pointermove',e=>{if(!s)return;el.style.position='fixed';el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,s.l+e.clientX-s.x))+'px';el.style.top=Math.max(0,Math.min(innerHeight-50-el.offsetHeight,s.t+e.clientY-s.y))+'px'});const done=()=>s=null;handle.addEventListener('pointerup',done);handle.addEventListener('pointercancel',done)}document.querySelectorAll('.window').forEach(w=>drag(w,w.querySelector('.titlebar')));document.querySelectorAll('.shortcut').forEach(b=>b.onclick=()=>openWindow(b.dataset.open));
-const startBtn=document.getElementById('startButton'),menu=document.getElementById('startMenu');function closeMenu(){menu.classList.remove('open');startBtn.classList.remove('active');startBtn.setAttribute('aria-expanded','false')}startBtn.onclick=()=>{const open=menu.classList.toggle('open');startBtn.classList.toggle('active',open);startBtn.setAttribute('aria-expanded',String(open))};menu.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openWindow(b.dataset.open);closeMenu()});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('pointerdown',e=>{if(!e.target.closest('#startButton,#startMenu'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.querySelectorAll('[data-close],[data-minimize]').forEach(b=>b.onclick=()=>b.closest('.window').classList.add('hidden'));document.querySelectorAll('[data-maximize]').forEach(b=>b.onclick=()=>{const w=b.closest('.window');w.classList.toggle('maximized');if(!w.classList.contains('maximized'))w.style.position='absolute'});
-const toast=document.getElementById('toast');function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove('show'),2800)}document.getElementById('copyEmail').onclick=async()=>{const email=document.getElementById('emailAddress').textContent;try{await navigator.clipboard.writeText(email);notify('Email copied! 💌')}catch(_){notify(email)}};document.getElementById('tidy').onclick=()=>{document.querySelectorAll('.window').forEach(w=>{w.style.position='absolute';w.style.left='';w.style.top=''});notify('Desktop tidied! ✿')};
-const canvas=document.getElementById('paintCanvas'),ctx=canvas.getContext('2d');let color='#ff1493,drawing=false,last=null;function sizeCanvas(){const r=canvas.getBoundingClientRect(),ratio=devicePixelRatio||1;canvas.width=Math.max(1,r.width*ratio);canvas.height=Math.max(1,r.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';ctx.lineJoin='round'}new ResizeObserver(sizeCanvas).observe(canvas);function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}canvas.onpointerdown=e=>{drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=color;ctx.lineWidth=+document.getElementById('brushSize').value;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};canvas.onpointerup=canvas.onpointercancel=()=>drawing=false;document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>color=b.dataset.color);document.getElementById('clearPaint').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,30000);
+(() => {
+  'use strict';
+
+  // 1. Lightweight SVG icon generator (no duplicate IDs, instant paint)
+  const badge = (bg, text, fg = '#fff', italic = false) =>
+    `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="${bg}"/><text x="18" y="23" text-anchor="middle" fill="${fg}" font-family="${italic ? 'Georgia,serif' : 'Arial,sans-serif'}" font-style="${italic ? 'italic' : 'normal'}" font-size="${text.length > 2 ? 11 : 16}" font-weight="bold">${text}</text></svg>`;
+
+  const tools = [
+    ['Adobe Photoshop', 'Photo editing, Y2K cutouts, and digital collages.', badge('#001e36', 'Ps', '#31a8ff')],
+    ['Adobe After Effects', '2D character rigging, motion graphics, and looping animations.', badge('#00005b', 'Ae', '#9999ff')],
+    ['DaVinci Resolve', 'Video editing and node-based compositing with Fusion.', `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#181c24"/><circle cx="18" cy="11.5" r="4.8" fill="#ff4b4b"/><circle cx="12.5" cy="21.5" r="4.8" fill="#38d96b"/><circle cx="23.5" cy="21.5" r="4.8" fill="#3b9eff"/></svg>`],
+    ['Adobe Lightroom', 'Color grading and aesthetic photo presets.', badge('#001e36', 'Lr', '#31a8ff')],
+    ['Canva', 'Social media templates, presentations, and web layouts.', badge('#00c4cc', 'C', '#fff', true)],
+    ['Picsart', 'Digital stickers, custom cutouts, and Y2K graphic edits.', `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#ff2e93"/><path d="M13 27V12a5.5 5.5 0 1 1 5.5 5.5H13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`],
+    ['CapCut', 'Short-form dynamic video edits and rhythmic cuts.', `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#111"/><path d="M10 12l16 12M26 12L10 24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`],
+    ['Google AI Studio', 'Generative asset workflows and creative prototyping.', badge('#ffffff', '✦', '#4285f4')],
+    ['Microsoft Workspace', 'Microsoft 365 cloud collaboration, Teams, Outlook & OneDrive.', `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#fff"/><rect x="5" y="5" width="11.5" height="11.5" fill="#f25022"/><rect x="19.5" y="5" width="11.5" height="11.5" fill="#7fba00"/><rect x="5" y="19.5" width="11.5" height="11.5" fill="#00a4ef"/><rect x="19.5" y="19.5" width="11.5" height="11.5" fill="#ffb900"/></svg>`],
+    ['Microsoft Word', 'Document creation, reports, and editorial formatting.', badge('#185abd', 'W')],
+    ['Microsoft Excel', 'Spreadsheets, data organization, and quantitative analysis.', badge('#107c41', 'X')],
+    ['Microsoft PowerPoint', 'Visual slide decks and academic/business presentations.', badge('#d24726', 'P')],
+    ['Microsoft Teams', 'Team communication, online meetings, and project coordination.', badge('#5059c9', 'T')],
+    ['Microsoft Outlook', 'Professional email communication and calendar scheduling.', badge('#0078d4', 'O')],
+    ['OneDrive', 'Cloud file storage, syncing, and document sharing.', badge('#0364b8', '☁')],
+    ['HTML', 'Semantic, accessible web structure.', badge('#e34f26', '5')],
+    ['CSS', 'Responsive layouts, animations, and visual styling.', badge('#1572b6', '3')],
+    ['JavaScript', 'Interactive front-end web experiences.', badge('#f7df1e', 'JS', '#111')],
+    ['LaTeX', 'Structured academic papers and editorial publishing.', badge('#47a141', 'TeX')],
+    ['Zotero', 'Reference management and academic research workflows.', badge('#cc2936', 'Z')],
+    ['RStudio', 'Quantitative analysis and statistical computing.', badge('#276dc3', 'R')],
+    ['SQL', 'Database queries and structured data management.', badge('#00758f', 'SQL')],
+    ['Google Forms', 'Surveys, branching questionnaires, and interactive user flows.', badge('#7248b9', 'F')],
+    ['Kahoot!', 'Gamified quizzes and student engagement.', badge('#46178f', 'K!')]
+  ];
+
+  const grid = document.getElementById('toolkitGrid');
+  const frag = document.createDocumentFragment();
+  tools.forEach(([name, tip, logo]) => {
+    const b = document.createElement('button');
+    b.className = 'tool-card';
+    b.type = 'button';
+    b.innerHTML = `<span class="tool-logo" aria-hidden="true">${logo}</span><b>${name}</b>`;
+    b.onclick = () => notify(`${name}: ${tip}`);
+    frag.append(b);
+  });
+  grid.append(frag);
+
+  // 2. Letterboxd (@StellaV_) — Instant render + non-blocking live sync
+  const lbUser = 'StellaV_';
+  const lbProfile = `https://letterboxd.com/${lbUser}/`;
+  const lbFeed = `https://letterboxd.com/${lbUser}/rss/`;
+
+  // Instant fallback favorites so the window is immediately interactive without waiting on network
+  let movies = [
+    { title: 'Harry Potter and the Prisoner of Azkaban (2004)', stars: '★★★★★', link: `${lbProfile}films/` },
+    { title: 'The Lord of the Rings: The Fellowship of the Ring (2001)', stars: '★★★★★', link: `${lbProfile}films/` },
+    { title: 'The Matrix (1999)', stars: '★★★★½', link: `${lbProfile}films/` },
+    { title: 'Mad Max: Fury Road (2015)', stars: '★★★★★', link: `${lbProfile}films/` },
+    { title: 'The Hunger Games: The Ballad of Songbirds & Snakes (2023)', stars: '★★★★', link: `${lbProfile}films/` }
+  ];
+
+  function renderMovies(items) {
+    const list = document.getElementById('mediaList');
+    const f = document.createDocumentFragment();
+    items.slice(0, 10).forEach(entry => {
+      const row = document.createElement('div');
+      row.className = 'media-item';
+      const a = document.createElement('a');
+      a.textContent = entry.title;
+      a.href = entry.link || lbProfile;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      row.append(a);
+      if (entry.stars) {
+        const span = document.createElement('span');
+        span.className = 'media-rating';
+        span.textContent = entry.stars;
+        row.append(span);
+      }
+      f.append(row);
+    });
+    list.replaceChildren(f);
+  }
+
+  renderMovies(movies);
+
+  async function syncLetterboxd() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    try {
+      const res = await fetch(
+        `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(lbFeed)}`,
+        { signal: controller.signal }
+      );
+      clearTimeout(timer);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+        movies = data.items.map(it => {
+          const match = (it.title || '').match(/^(.*?)\s*-\s*(★+½?)$/);
+          return {
+            title: match ? match[1].trim() : (it.title || '').trim(),
+            stars: match ? match[2] : '',
+            link: it.link || lbProfile
+          };
+        }).filter(m => m.title);
+        renderMovies(movies);
+      }
+    } catch (_) {
+      clearTimeout(timer);
+    }
+  }
+  syncLetterboxd();
+
+  document.getElementById('recommend').onclick = () => {
+    const result = document.getElementById('recResult');
+    const pick = movies[Math.floor(Math.random() * movies.length)];
+    result.innerHTML = `✨ @${lbUser} recommends: <a href="${pick.link}" target="_blank" rel="noopener noreferrer"><b>${pick.title}</b></a> ${pick.stars || ''}`;
+  };
+
+  // 3. Tabs + Lazy-Loaded Spotify Player (zero initial lag)
+  let spotifyLoaded = false;
+  function mountSpotify() {
+    if (spotifyLoaded) return;
+    spotifyLoaded = true;
+    document.getElementById('spotifyMount').innerHTML =
+      `<iframe class="spotify-frame" title="Stella's Spotify playlist" src="https://open.spotify.com/embed/playlist/3CJSMsGu43HOS05kSfSwG9?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b === btn));
+      const isMusic = btn.dataset.tab === 'music';
+      document.getElementById('moviesPanel').hidden = isMusic;
+      document.getElementById('musicPanel').hidden = !isMusic;
+      if (isMusic) mountSpotify();
+    };
+  });
+
+  // 4. Lag-Free GPU Window Positioning & Dragging
+  let z = 10;
+  function setWinPos(el, x, y) {
+    el.dataset.x = x;
+    el.dataset.y = y;
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  }
+
+  function resetLayout() {
+    const w = window.innerWidth;
+    if (w <= 760) return;
+    const rightCol = Math.max(460, Math.min(w - 380, 650));
+    setWinPos(document.getElementById('toolkit'), 180, 16);
+    setWinPos(document.getElementById('obsessions'), 180, 355);
+    setWinPos(document.getElementById('profile'), rightCol, 46);
+    setWinPos(document.getElementById('stats'), rightCol, 265);
+    setWinPos(document.getElementById('paint'), 250, 120);
+    setWinPos(document.getElementById('projects'), 290, 170);
+    setWinPos(document.getElementById('contact'), 320, 140);
+  }
+  resetLayout();
+
+  function openWindow(id) {
+    const w = document.getElementById(id);
+    if (!w) return;
+    w.classList.remove('hidden');
+    w.style.zIndex = ++z;
+    if (id === 'paint') sizeCanvas();
+  }
+
+  function enableDrag(el) {
+    const handle = el.querySelector('.titlebar');
+    let startX = 0, startY = 0, origX = 0, origY = 0, dragging = false;
+
+    handle.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || el.classList.contains('maximized') || window.innerWidth <= 760) return;
+      dragging = true;
+      el.style.zIndex = ++z;
+      startX = e.clientX;
+      startY = e.clientY;
+      origX = parseFloat(el.dataset.x) || 0;
+      origY = parseFloat(el.dataset.y) || 0;
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const maxX = Math.max(0, window.innerWidth - el.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - 44 - el.offsetHeight);
+      const nx = Math.max(0, Math.min(maxX, origX + (e.clientX - startX)));
+      const ny = Math.max(0, Math.min(maxY, origY + (e.clientY - startY)));
+      setWinPos(el, nx, ny);
+    });
+
+    const stop = () => { dragging = false; };
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
+
+    el.addEventListener('pointerdown', () => { el.style.zIndex = ++z; });
+  }
+
+  document.querySelectorAll('.window').forEach(enableDrag);
+  document.querySelectorAll('.shortcut').forEach(b => { b.onclick = () => openWindow(b.dataset.open); });
+
+  // 5. Start Menu & Window Controls
+  const startBtn = document.getElementById('startButton');
+  const menu = document.getElementById('startMenu');
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    startBtn.classList.remove('active');
+    startBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  startBtn.onclick = () => {
+    const open = menu.classList.toggle('open');
+    startBtn.classList.toggle('active', open);
+    startBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  menu.querySelectorAll('[data-open]').forEach(b => {
+    b.onclick = () => { openWindow(b.dataset.open); closeMenu(); };
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  document.addEventListener('pointerdown', e => {
+    if (!e.target.closest('#startButton,#startMenu')) closeMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  document.querySelectorAll('[data-close],[data-minimize]').forEach(b => {
+    b.onclick = () => b.closest('.window').classList.add('hidden');
+  });
+
+  document.querySelectorAll('[data-maximize]').forEach(b => {
+    b.onclick = () => {
+      const w = b.closest('.window');
+      w.classList.toggle('maximized');
+      if (w.id === 'paint') sizeCanvas();
+    };
+  });
+
+  // 6. Toast, Email Copy, Tidy Desktop
+  const toast = document.getElementById('toast');
+  function notify(t) {
+    toast.textContent = t;
+    toast.classList.add('show');
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  document.getElementById('copyEmail').onclick = async () => {
+    const email = document.getElementById('emailAddress').textContent;
+    try {
+      await navigator.clipboard.writeText(email);
+      notify('Email copied! 💌');
+    } catch (_) {
+      notify(email);
+    }
+  };
+
+  document.getElementById('tidy').onclick = () => {
+    ['toolkit', 'profile', 'stats', 'obsessions'].forEach(id => {
+      const w = document.getElementById(id);
+      w.classList.remove('hidden', 'maximized');
+    });
+    resetLayout();
+    notify('Desktop tidied! ✿');
+  };
+
+  // 7. Paint Canvas
+  const canvas = document.getElementById('paintCanvas');
+  const ctx = canvas.getContext('2d');
+  let color = '#ff1493', drawing = false, last = null;
+
+  function sizeCanvas() {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = r.width * ratio;
+    canvas.height = r.height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  canvas.onpointerdown = e => {
+    drawing = true;
+    last = pos(e);
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove = e => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = +document.getElementById('brushSize').value;
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+  };
+  canvas.onpointerup = canvas.onpointercancel = () => { drawing = false; };
+
+  document.querySelectorAll('.swatch').forEach(b => { b.onclick = () => { color = b.dataset.color; }; });
+  document.getElementById('clearPaint').onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 8. Clock
+  function clock() {
+    document.getElementById('clock').textContent = new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+  clock();
+  setInterval(clock, 30000);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
