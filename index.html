@@ -34,25 +34,48 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
   box-shadow:2px 2px 0 #111;z-index:1;pointer-events:none;
 }
 
-/* Desktop Icons */
+/* Desktop Icons — spaced out & readable */
 .desktop-icons{
-  position:absolute;left:14px;top:16px;
-  display:grid;grid-template-columns:repeat(2,78px);gap:10px 6px;z-index:2;
+  position:absolute;left:16px;top:18px;
+  display:grid;
+  grid-template-columns:repeat(2,92px);
+  column-gap:14px;
+  row-gap:22px;
+  z-index:2;
 }
 .shortcut{
-  width:76px;min-height:68px;text-align:center;padding:4px 2px;
-  background:transparent;border:1px solid transparent;border-radius:6px;
-  text-shadow:1px 1px 0 #fff;font-size:10px;font-weight:bold;
+  width:92px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:5px 3px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:bold;
 }
 .shortcut:hover{background:rgba(255,255,255,.45);border-color:#fff}
 .shortcut-emoji{
-  display:grid;place-items:center;margin:0 auto 4px;width:38px;height:36px;
+  display:grid;place-items:center;margin:0 auto 6px;width:40px;height:38px;
   border:2px solid #fff;border-radius:10px;
   background:linear-gradient(145deg,#fff,#ffb5dc,#ff69b4);
   box-shadow:2px 2px 0 #111;font-size:20px;
 }
+.shortcut-label{
+  display:block;
+  width:100%;
+  line-height:1.25;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
+  word-break:break-word;
+  background:rgba(255,255,255,.78);
+  padding:2px 4px;
+  border-radius:4px;
+}
 
-/* Windows - GPU Accelerated */
+/* Windows — GPU Accelerated */
 .window{
   position:absolute;top:0;left:0;
   width:min(430px,calc(100vw - 24px));
@@ -94,7 +117,7 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
 .toolkit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tool-card{
   min-width:0;background:#fff;border:1px solid #111;padding:6px 4px;
-  text-align:center;min-height:70px;display:flex;flex-direction:column;
+  text-align:center;min-height:68px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px;
   transition:transform .12s ease;
 }
@@ -112,9 +135,9 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
 .blink{width:7px;height:7px;background:#8eff6a;border-radius:50%;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 .pink-frame{border:2px solid var(--bubble);border-radius:10px;background:#fff8fc;padding:9px;margin-top:8px}
-.profile-layout{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center}
+.profile-layout{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center}
 .mini-tv{
-  height:68px;border:3px solid var(--bubble);border-radius:14px;
+  height:64px;border:3px solid var(--bubble);border-radius:14px;
   background:radial-gradient(circle,#fff 10%,#ffc9e6 40%,#ff9bce 100%);
   display:grid;place-items:center;font-size:28px;
 }
@@ -130,6 +153,13 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
 .tabs{display:flex;gap:5px;margin-bottom:8px}
 .tab{background:#ffe9f5;border:1px solid #111;padding:4px 8px;font-size:10px;font-weight:bold}
 .tab.active{background:var(--hot);color:#fff}
+.movies-header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 8px}
+.movies-header .section-note{margin:0}
+.shuffle-mini{
+  background:#ffe8f5;border:1px solid #111;padding:2px 6px;
+  font-size:10px;font-weight:bold;white-space:nowrap;
+}
+.shuffle-mini:hover{background:#fff}
 .media-list{display:grid;gap:5px;max-height:165px;overflow-y:auto}
 .media-item{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
@@ -212,11 +242,11 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
 }
 .toast.show{display:block}
 
-@media(max-width:760px){
+@media(max-width:860px){
   body{overflow:auto}
   .desktop{height:auto;min-height:100dvh;padding:12px 10px 56px;overflow:visible}
   .wallpaper-label{position:static;display:inline-block;margin-bottom:10px}
-  .desktop-icons{position:static;grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+  .desktop-icons{position:static;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   .shortcut{width:100%}
   .window{
     position:relative!important;transform:none!important;
@@ -232,16 +262,34 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
   <div class="wallpaper-label">✿ STELLA'S PINK DESKTOP • EST. 2004 ✿</div>
 
   <div class="desktop-icons" aria-label="Desktop shortcuts">
-    <button class="shortcut" data-open="toolkit"><span class="shortcut-emoji">💿</span>MY_TOOLKIT.EXE</button>
-    <button class="shortcut" data-open="profile"><span class="shortcut-emoji">📺</span>stella_profile.exe</button>
-    <button class="shortcut" data-open="stats"><span class="shortcut-emoji">💖</span>character_stats.exe</button>
-    <button class="shortcut" data-open="obsessions"><span class="shortcut-emoji">📱</span>obsessions.exe</button>
-    <button class="shortcut" data-open="paint"><span class="shortcut-emoji">🎨</span>untitled - Paint</button>
-    <button class="shortcut" data-open="projects"><span class="shortcut-emoji">📁</span>My Projects</button>
+    <button class="shortcut" data-open="toolkit">
+      <span class="shortcut-emoji">💿</span>
+      <span class="shortcut-label">MY_TOOLKIT.EXE</span>
+    </button>
+    <button class="shortcut" data-open="profile">
+      <span class="shortcut-emoji">📺</span>
+      <span class="shortcut-label">stella_profile.exe</span>
+    </button>
+    <button class="shortcut" data-open="stats">
+      <span class="shortcut-emoji">💖</span>
+      <span class="shortcut-label">character_stats.exe</span>
+    </button>
+    <button class="shortcut" data-open="obsessions">
+      <span class="shortcut-emoji">📱</span>
+      <span class="shortcut-label">obsessions.exe</span>
+    </button>
+    <button class="shortcut" data-open="paint">
+      <span class="shortcut-emoji">🎨</span>
+      <span class="shortcut-label">untitled - Paint</span>
+    </button>
+    <button class="shortcut" data-open="projects">
+      <span class="shortcut-emoji">📁</span>
+      <span class="shortcut-label">My Projects</span>
+    </button>
   </div>
 
-  <!-- Toolkit Window -->
-  <section class="window" id="toolkit" data-x="182" data-y="18" style="width:min(460px,calc(100vw - 24px))">
+  <!-- 1. Toolkit Window (Open on load — left column) -->
+  <section class="window" id="toolkit">
     <header class="titlebar">
       <span class="titlebar-title">💿 MY_TOOLKIT.EXE — Software &amp; Tools</span>
       <span class="win-controls">
@@ -258,8 +306,34 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     <footer class="win-footer">Adobe, Canva, Picsart, Microsoft Workspace &amp; Code</footer>
   </section>
 
-  <!-- Profile Window -->
-  <section class="window" id="profile" data-x="656" data-y="48" style="width:min(365px,calc(100vw - 24px))">
+  <!-- 2. Stats Window (Open on load — top middle) -->
+  <section class="window" id="stats">
+    <header class="titlebar">
+      <span class="titlebar-title">💖 character_stats.exe — Stats &amp; Skills</span>
+      <span class="win-controls">
+        <button data-minimize>_</button>
+        <button data-maximize>□</button>
+        <button data-close>×</button>
+      </span>
+    </header>
+    <div class="winbody">
+      <h2>Character stats ♡</h2>
+      <div class="stat-block">
+        <h3>★ Education (Σπουδές)</h3>
+        <div class="greek">Οικονομικών Επιστημών (ΕΚΠΑ), Κατεύθυνση Ποσοτικές Μέθοδοι &amp; Πληροφορική</div>
+        <div class="section-note">QUANT METHODS · INFORMATICS · ECONOMICS</div>
+      </div>
+      <div class="stat-block">
+        <h3>♥ Experience (Εμπειρία)</h3>
+        <div class="greek">Σχεδιασμός &amp; συντονισμός υλικού πανεπιστημιακής ημερίδας — δίγλωσσα προγράμματα GR/EN, φόρμες, Kahoot για φοιτητές Erasmus+</div>
+        <div class="section-note">DESIGN · COORDINATION · BILINGUAL MATERIALS</div>
+      </div>
+    </div>
+    <footer class="win-footer">★ level 21 — always learning ★</footer>
+  </section>
+
+  <!-- 3. Profile Window (Open on load — bottom middle) -->
+  <section class="window" id="profile">
     <header class="titlebar">
       <span class="titlebar-title">📺 stella_profile.exe — All About Me</span>
       <span class="win-controls">
@@ -288,34 +362,8 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     <footer class="win-footer">♡ myscene energy since 2004 ♡</footer>
   </section>
 
-  <!-- Stats Window -->
-  <section class="window" id="stats" data-x="656" data-y="272" style="width:min(365px,calc(100vw - 24px))">
-    <header class="titlebar">
-      <span class="titlebar-title">💖 character_stats.exe — Stats &amp; Skills</span>
-      <span class="win-controls">
-        <button data-minimize>_</button>
-        <button data-maximize>□</button>
-        <button data-close>×</button>
-      </span>
-    </header>
-    <div class="winbody">
-      <h2>Character stats ♡</h2>
-      <div class="stat-block">
-        <h3>★ Education (Σπουδές)</h3>
-        <div class="greek">Οικονομικών Επιστημών (ΕΚΠΑ), Κατεύθυνση Ποσοτικές Μέθοδοι &amp; Πληροφορική</div>
-        <div class="section-note">QUANT METHODS · INFORMATICS · ECONOMICS</div>
-      </div>
-      <div class="stat-block">
-        <h3>♥ Experience (Εμπειρία)</h3>
-        <div class="greek">Σχεδιασμός &amp; συντονισμός υλικού πανεπιστημιακής ημερίδας — δίγλωσσα προγράμματα GR/EN, φόρμες, Kahoot για φοιτητές Erasmus+</div>
-        <div class="section-note">DESIGN · COORDINATION · BILINGUAL MATERIALS</div>
-      </div>
-    </div>
-    <footer class="win-footer">★ level 21 — always learning ★</footer>
-  </section>
-
-  <!-- Obsessions Window (Letterboxd + Spotify) -->
-  <section class="window" id="obsessions" data-x="182" data-y="368" style="width:min(450px,calc(100vw - 24px))">
+  <!-- 4. Obsessions Window (Open on load — right column) -->
+  <section class="window" id="obsessions">
     <header class="titlebar">
       <span class="titlebar-title">📱 obsessions.exe — Movies &amp; Music</span>
       <span class="win-controls">
@@ -331,9 +379,12 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
       </div>
 
       <div id="moviesPanel">
-        <p class="section-note">Connected to <a href="https://letterboxd.com/StellaV_/" target="_blank" rel="noopener noreferrer"><b>@StellaV_ on Letterboxd ↗</b></a></p>
+        <div class="movies-header">
+          <p class="section-note">From <a href="https://letterboxd.com/StellaV_/films/" target="_blank" rel="noopener noreferrer"><b>@StellaV_'s watched films ↗</b></a> <span id="filmCount"></span></p>
+          <button class="shuffle-mini" id="shuffleMovies" type="button" title="Shuffle watched movies">🔀 Shuffle</button>
+        </div>
         <div class="media-list" id="mediaList" aria-live="polite"></div>
-        <button class="recommend" id="recommend">✨ Recommend a film from @StellaV_'s Letterboxd</button>
+        <button class="recommend" id="recommend">✨ Recommend a film from all watched movies</button>
         <div class="rec-result" id="recResult" aria-live="polite"></div>
       </div>
 
@@ -349,8 +400,8 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     <footer class="win-footer">Letterboxd (@StellaV_) &amp; Spotify Playlist</footer>
   </section>
 
-  <!-- Paint Window -->
-  <section class="window hidden" id="paint" data-x="260" data-y="140" style="width:min(420px,calc(100vw - 24px))">
+  <!-- Hidden on load: Paint Window -->
+  <section class="window hidden" id="paint" style="width:min(420px,calc(100vw - 24px))">
     <header class="titlebar">
       <span class="titlebar-title">🎨 untitled - Paint</span>
       <span class="win-controls">
@@ -373,8 +424,8 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     <footer class="win-footer">Drag to draw</footer>
   </section>
 
-  <!-- Projects Window -->
-  <section class="window hidden" id="projects" data-x="310" data-y="190" style="width:min(350px,calc(100vw - 24px))">
+  <!-- Hidden on load: Projects Window -->
+  <section class="window hidden" id="projects" style="width:min(350px,calc(100vw - 24px))">
     <header class="titlebar">
       <span class="titlebar-title">📁 My Projects</span>
       <span class="win-controls">
@@ -390,8 +441,8 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     <footer class="win-footer">Ready for your ideas</footer>
   </section>
 
-  <!-- Contact Window -->
-  <section class="window hidden" id="contact" data-x="340" data-y="150" style="width:min(350px,calc(100vw - 24px))">
+  <!-- Hidden on load: Contact Window -->
+  <section class="window hidden" id="contact" style="width:min(350px,calc(100vw - 24px))">
     <header class="titlebar">
       <span class="titlebar-title">💌 contact_stella.exe — Say Hello!</span>
       <span class="win-controls">
@@ -451,7 +502,7 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
 (() => {
   'use strict';
 
-  // 1. Lightweight SVG icon generator (no duplicate IDs, instant paint)
+  // 1. Lightweight SVG icon generator
   const badge = (bg, text, fg = '#fff', italic = false) =>
     `<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="${bg}"/><text x="18" y="23" text-anchor="middle" fill="${fg}" font-family="${italic ? 'Georgia,serif' : 'Arial,sans-serif'}" font-style="${italic ? 'italic' : 'normal'}" font-size="${text.length > 2 ? 11 : 16}" font-weight="bold">${text}</text></svg>`;
 
@@ -494,29 +545,58 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
   });
   grid.append(frag);
 
-  // 2. Letterboxd (@StellaV_) — Instant render + non-blocking live sync
+  // 2. Letterboxd (@StellaV_) — Full Watched Catalog + Randomizer + Non-Repeating Queue
   const lbUser = 'StellaV_';
   const lbProfile = `https://letterboxd.com/${lbUser}/`;
-  const lbFeed = `https://letterboxd.com/${lbUser}/rss/`;
+  const lbFilmsBase = `${lbProfile}films/`;
+  const lbFeed = `${lbProfile}rss/`;
+  const CACHE_KEY = `lb_all_watched_${lbUser}_v1`;
 
-  // Instant fallback favorites so the window is immediately interactive without waiting on network
-  let movies = [
-    { title: 'Harry Potter and the Prisoner of Azkaban (2004)', stars: '★★★★★', link: `${lbProfile}films/` },
-    { title: 'The Lord of the Rings: The Fellowship of the Ring (2001)', stars: '★★★★★', link: `${lbProfile}films/` },
-    { title: 'The Matrix (1999)', stars: '★★★★½', link: `${lbProfile}films/` },
-    { title: 'Mad Max: Fury Road (2015)', stars: '★★★★★', link: `${lbProfile}films/` },
-    { title: 'The Hunger Games: The Ballad of Songbirds & Snakes (2023)', stars: '★★★★', link: `${lbProfile}films/` }
+  const fallbackMovies = [
+    { title: 'Harry Potter and the Prisoner of Azkaban (2004)', stars: '★★★★★', link: `${lbFilmsBase}` },
+    { title: 'The Lord of the Rings: The Fellowship of the Ring (2001)', stars: '★★★★★', link: `${lbFilmsBase}` },
+    { title: 'The Matrix (1999)', stars: '★★★★½', link: `${lbFilmsBase}` },
+    { title: 'Mad Max: Fury Road (2015)', stars: '★★★★★', link: `${lbFilmsBase}` },
+    { title: 'The Hunger Games: The Ballad of Songbirds & Snakes (2023)', stars: '★★★★', link: `${lbFilmsBase}` }
   ];
 
-  function renderMovies(items) {
+  // Load cached full catalog immediately if available
+  let movies = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return fallbackMovies;
+  })();
+
+  let recPool = [];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function updateFilmCount() {
+    const badgeEl = document.getElementById('filmCount');
+    if (badgeEl) badgeEl.textContent = `(${movies.length} total)`;
+  }
+
+  // Picks a fresh random selection of 10 movies from ALL watched movies every time
+  function renderMovies(items = movies) {
     const list = document.getElementById('mediaList');
     const f = document.createDocumentFragment();
-    items.slice(0, 10).forEach(entry => {
+    const randomSelection = shuffleArray(items).slice(0, 10);
+
+    randomSelection.forEach(entry => {
       const row = document.createElement('div');
       row.className = 'media-item';
       const a = document.createElement('a');
       a.textContent = entry.title;
-      a.href = entry.link || lbProfile;
+      a.href = entry.link || lbFilmsBase;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       row.append(a);
@@ -529,45 +609,159 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
       f.append(row);
     });
     list.replaceChildren(f);
+    updateFilmCount();
   }
 
   renderMovies(movies);
 
-  async function syncLetterboxd() {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3000);
+  async function fetchViaProxy(targetUrl) {
+    const proxies = [
+      u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+      u => `https://corsproxy.io/?${encodeURIComponent(u)}`
+    ];
+    for (const makeProxy of proxies) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch(makeProxy(targetUrl), { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) return await res.text();
+      } catch (_) {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
+  function parseLetterboxdFilmsPage(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const items = [];
+    doc.querySelectorAll('li.poster-container, li.griditem').forEach(li => {
+      const div = li.querySelector('[data-film-name], [data-item-name], .film-poster');
+      const img = li.querySelector('img');
+      const rawTitle =
+        div?.getAttribute('data-item-name') ||
+        div?.getAttribute('data-film-name') ||
+        img?.getAttribute('alt') ||
+        '';
+      const title = rawTitle.trim();
+      if (!title) return;
+
+      const slug =
+        div?.getAttribute('data-item-slug') ||
+        div?.getAttribute('data-film-slug') ||
+        '';
+      const targetLink =
+        div?.getAttribute('data-target-link') ||
+        (slug ? `/film/${slug}/` : '');
+      const ratingEl = li.querySelector('.rating');
+      const stars = ratingEl ? ratingEl.textContent.trim() : '';
+
+      items.push({
+        title,
+        stars,
+        link: targetLink ? `https://letterboxd.com${targetLink}` : lbFilmsBase
+      });
+    });
+
+    const pageLinks = [...doc.querySelectorAll('.paginate-pages a')];
+    const maxPage = pageLinks.reduce((max, a) => {
+      const n = parseInt(a.textContent.trim(), 10);
+      return Number.isFinite(n) && n > max ? n : max;
+    }, 1);
+
+    return { items, maxPage };
+  }
+
+  // Scrapes ALL pages of @StellaV_'s watched films (not just the RSS tail)
+  async function syncAllWatchedLetterboxd() {
+    const firstHtml = await fetchViaProxy(lbFilmsBase);
+    if (firstHtml) {
+      const first = parseLetterboxdFilmsPage(firstHtml);
+      if (first.items.length) {
+        const all = [...first.items];
+        const totalPages = Math.min(first.maxPage, 40); // supports up to ~2,880 watched films
+
+        if (totalPages > 1) {
+          const pagePromises = [];
+          for (let p = 2; p <= totalPages; p++) {
+            pagePromises.push(fetchViaProxy(`${lbFilmsBase}page/${p}/`));
+          }
+          const pagesHtml = await Promise.all(pagePromises);
+          pagesHtml.forEach(html => {
+            if (!html) return;
+            const parsed = parseLetterboxdFilmsPage(html);
+            all.push(...parsed.items);
+          });
+        }
+
+        // Deduplicate by title
+        const seen = new Set();
+        const unique = all.filter(m => {
+          const key = m.title.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        if (unique.length) {
+          movies = unique;
+          recPool = []; // reset recommendation queue with full catalog
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(movies));
+          } catch (_) {}
+          renderMovies(movies);
+          return;
+        }
+      }
+    }
+
+    // Fallback to RSS feed if HTML proxy is temporarily blocked
     try {
-      const res = await fetch(
-        `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(lbFeed)}`,
-        { signal: controller.signal }
-      );
-      clearTimeout(timer);
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(lbFeed)}`);
       if (!res.ok) return;
       const data = await res.json();
       if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-        movies = data.items.map(it => {
+        const rssMovies = data.items.map(it => {
           const match = (it.title || '').match(/^(.*?)\s*-\s*(★+½?)$/);
           return {
             title: match ? match[1].trim() : (it.title || '').trim(),
             stars: match ? match[2] : '',
-            link: it.link || lbProfile
+            link: it.link || lbFilmsBase
           };
         }).filter(m => m.title);
-        renderMovies(movies);
-      }
-    } catch (_) {
-      clearTimeout(timer);
-    }
-  }
-  syncLetterboxd();
 
+        if (rssMovies.length > movies.length) {
+          movies = rssMovies;
+          recPool = [];
+          renderMovies(movies);
+        }
+      }
+    } catch (_) {}
+  }
+  syncAllWatchedLetterboxd();
+
+  document.getElementById('shuffleMovies').onclick = () => {
+    renderMovies(movies);
+  };
+
+  // Exhaustive shuffle deck: recommends every watched film once before repeating any
+  let lastRecommendedTitle = '';
   document.getElementById('recommend').onclick = () => {
     const result = document.getElementById('recResult');
-    const pick = movies[Math.floor(Math.random() * movies.length)];
+    if (!recPool.length) {
+      recPool = shuffleArray(movies);
+      // Avoid repeating the immediate last pick when starting a fresh cycle
+      if (recPool.length > 1 && recPool[recPool.length - 1].title === lastRecommendedTitle) {
+        [recPool[0], recPool[recPool.length - 1]] = [recPool[recPool.length - 1], recPool[0]];
+      }
+    }
+    const pick = recPool.pop();
+    lastRecommendedTitle = pick.title;
     result.innerHTML = `✨ @${lbUser} recommends: <a href="${pick.link}" target="_blank" rel="noopener noreferrer"><b>${pick.title}</b></a> ${pick.stars || ''}`;
   };
 
-  // 3. Tabs + Lazy-Loaded Spotify Player (zero initial lag)
+  // 3. Tabs + Lazy-Loaded Spotify Player
   let spotifyLoaded = false;
   function mountSpotify() {
     if (spotifyLoaded) return;
@@ -582,30 +776,59 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
       const isMusic = btn.dataset.tab === 'music';
       document.getElementById('moviesPanel').hidden = isMusic;
       document.getElementById('musicPanel').hidden = !isMusic;
-      if (isMusic) mountSpotify();
+      if (isMusic) {
+        mountSpotify();
+      } else {
+        renderMovies(movies); // Fresh random selection from all watched movies on tab switch
+      }
     };
   });
 
-  // 4. Lag-Free GPU Window Positioning & Dragging
+  // 4. Exact Collage Layout & GPU Window Dragging
   let z = 10;
   function setWinPos(el, x, y) {
     el.dataset.x = x;
     el.dataset.y = y;
-    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   }
 
   function resetLayout() {
     const w = window.innerWidth;
-    if (w <= 760) return;
-    const rightCol = Math.max(460, Math.min(w - 380, 650));
-    setWinPos(document.getElementById('toolkit'), 180, 16);
-    setWinPos(document.getElementById('obsessions'), 180, 355);
-    setWinPos(document.getElementById('profile'), rightCol, 46);
-    setWinPos(document.getElementById('stats'), rightCol, 265);
-    setWinPos(document.getElementById('paint'), 250, 120);
-    setWinPos(document.getElementById('projects'), 290, 170);
-    setWinPos(document.getElementById('contact'), 320, 140);
+    if (w <= 860) return;
+
+    const startX = 232;
+    const gap = 18;
+    const availW = w - startX - 20;
+
+    const toolkitW = Math.max(360, Math.min(450, Math.floor(availW * 0.36)));
+    const midW = Math.max(300, Math.min(370, Math.floor(availW * 0.30)));
+    const obsW = Math.max(320, Math.min(430, availW - toolkitW - midW - gap * 2));
+
+    const toolkitEl = document.getElementById('toolkit');
+    const statsEl = document.getElementById('stats');
+    const profileEl = document.getElementById('profile');
+    const obsEl = document.getElementById('obsessions');
+
+    toolkitEl.style.width = `${toolkitW}px`;
+    statsEl.style.width = `${midW}px`;
+    profileEl.style.width = `${midW}px`;
+    obsEl.style.width = `${obsW}px`;
+
+    setWinPos(toolkitEl, startX, 24);
+
+    const col2X = startX + toolkitW + gap;
+    setWinPos(statsEl, col2X, 42);
+    const statsHeight = statsEl.offsetHeight || 245;
+    setWinPos(profileEl, col2X, 42 + statsHeight + 18);
+
+    const col3X = col2X + midW + gap;
+    setWinPos(obsEl, col3X, 130);
+
+    setWinPos(document.getElementById('paint'), 270, 110);
+    setWinPos(document.getElementById('projects'), 310, 160);
+    setWinPos(document.getElementById('contact'), 340, 140);
   }
+
   resetLayout();
 
   function openWindow(id) {
@@ -614,6 +837,7 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     w.classList.remove('hidden');
     w.style.zIndex = ++z;
     if (id === 'paint') sizeCanvas();
+    if (id === 'obsessions') renderMovies(movies);
   }
 
   function enableDrag(el) {
@@ -621,7 +845,7 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     let startX = 0, startY = 0, origX = 0, origY = 0, dragging = false;
 
     handle.addEventListener('pointerdown', e => {
-      if (e.target.closest('button') || el.classList.contains('maximized') || window.innerWidth <= 760) return;
+      if (e.target.closest('button') || el.classList.contains('maximized') || window.innerWidth <= 860) return;
       dragging = true;
       el.style.zIndex = ++z;
       startX = e.clientX;
@@ -713,6 +937,11 @@ button:focus-visible,a:focus-visible{outline:2px dashed #111;outline-offset:2px}
     ['toolkit', 'profile', 'stats', 'obsessions'].forEach(id => {
       const w = document.getElementById(id);
       w.classList.remove('hidden', 'maximized');
+    });
+    ['paint', 'projects', 'contact'].forEach(id => {
+      const w = document.getElementById(id);
+      w.classList.add('hidden');
+      w.classList.remove('maximized');
     });
     resetLayout();
     notify('Desktop tidied! ✿');
